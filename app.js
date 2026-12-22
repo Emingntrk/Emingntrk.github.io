@@ -13,7 +13,7 @@ function setLanguage(language) {
   try {
     localStorage.setItem('portfolio-language', selected);
   } catch {
-    // The page remains usable when browser storage is unavailable.
+    // Storage fallback
   }
 }
 
@@ -25,7 +25,7 @@ let preferredLanguage = 'en';
 try {
   preferredLanguage = localStorage.getItem('portfolio-language') || 'en';
 } catch {
-  // Use English when browser storage is unavailable.
+  // Default language
 }
 setLanguage(preferredLanguage);
 document.getElementById('year').textContent = new Date().getFullYear();
