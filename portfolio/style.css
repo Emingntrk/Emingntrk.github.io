@@ -69,8 +69,22 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.04em; margin-bottom: 
 .education strong, .education small { display: block; }
 .education small { color: var(--muted); margin-top: 4px; font-size: 11px; }
 .experience-list { display: grid; gap: 12px; }
-.experience-list article { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--surface); }
-.experience-list p:last-child { margin-bottom: 0; }
+.experience-item { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); overflow: hidden; transition: border-color .22s ease, box-shadow .22s ease; }
+.experience-item:hover, .experience-item[open] { border-color: #476193; box-shadow: 0 8px 24px #0002; }
+.experience-item summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; cursor: pointer; list-style: none; }
+.experience-item summary::-webkit-details-marker { display: none; }
+.experience-item summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; border-radius: 12px; }
+.experience-heading { display: grid; gap: 5px; }
+.experience-heading .tag { margin: 0; }
+.experience-heading strong { font-size: 21px; line-height: 1.25; letter-spacing: -.04em; }
+.role { color: var(--muted); font-size: 13px; }
+.chevron { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #405478; border-radius: 50%; background: #23324e; transition: background .2s ease, transform .25s ease; }
+.chevron::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: translateY(-2px) rotate(45deg); }
+.experience-item[open] .chevron { transform: rotate(180deg); background: #30436a; }
+.experience-detail { margin: 0 20px; padding: 17px 0 20px; border-top: 1px solid var(--line); animation: reveal .25s ease both; }
+.experience-detail p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+.experience-detail p:last-child { margin-bottom: 0; }
+@keyframes reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 .skills { display: flex; flex-wrap: wrap; gap: 10px; }
 .skills span { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 600 13px var(--mono); }
 .contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #1d2a43; color: white; border: 1px solid #334569; border-radius: 18px; padding: 35px 40px; }
@@ -79,6 +93,15 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.04em; margin-bottom: 
 .contact-links a { padding: 11px 15px; border: 1px solid #60709b; border-radius: 8px; font-size: 14px; font-weight: 650; }
 .contact-links a:hover { background: #26385f; }
 footer { justify-content: space-between; padding: 25px 0; gap: 12px; color: var(--muted); font-size: 11px; }
+nav a { position: relative; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+.primary, .text-link, .language button, .project-foot a, .contact-links a { transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.primary:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #2042c0; }
+.primary:active, .project-foot a:active, .contact-links a:active { transform: translateY(2px); }
+.project-foot a:hover { transform: rotate(12deg) scale(1.08); }
+.contact-links a:hover { transform: translateY(-2px); }
+.language button:hover { color: white; }
 @media (max-width: 850px) {
   .shell { width: min(100% - 40px, 700px); }
   .hero { gap: 25px; padding: 48px 0 58px; }
@@ -104,4 +127,5 @@ footer { justify-content: space-between; padding: 25px 0; gap: 12px; color: var(
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
