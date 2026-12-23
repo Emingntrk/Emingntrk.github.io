@@ -177,3 +177,21 @@ nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
  .carousel-controls button{width:32px;height:32px}
  .project-grid>.project{grid-template-columns:1fr}
 }
+
+/* Three projects per page */
+.project-grid:not(.is-paged){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.project-grid.is-paged{display:flex;align-items:stretch;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+.project-page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;scroll-snap-align:start;scroll-snap-stop:always}
+.project-page>.project,.project-grid:not(.is-paged)>.project{display:flex;flex-direction:column;min-width:0}
+.project-page .project-art,.project-grid:not(.is-paged) .project-art{min-height:145px;height:145px}
+.project-page .project-body,.project-grid:not(.is-paged) .project-body{padding:18px}
+.project-page .project-body h3,.project-grid:not(.is-paged) .project-body h3{font-size:21px;line-height:1.25}
+.project-page .project-foot,.project-grid:not(.is-paged) .project-foot{flex-wrap:wrap}
+.project-page .project-foot span,.project-grid:not(.is-paged) .project-foot span{margin-right:auto}
+@media(max-width:900px){
+ .project-page,.project-grid:not(.is-paged){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .project-page,.project-grid:not(.is-paged){grid-template-columns:1fr}
+ .project-page .project-art,.project-grid:not(.is-paged) .project-art{height:110px;min-height:110px}
+}
