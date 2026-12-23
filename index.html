@@ -73,8 +73,14 @@
     </section>
     <!-- Projects -->
     <section id="work" class="section">
-      <div class="section-head"><div><p class="eyebrow"><span class="square"></span>01 / <span data-en="PORTFOLIO" data-tr="PORTFÖY">PORTFOLIO</span></p><h2 data-en="Selected work" data-tr="Seçili projeler">Selected work</h2></div></div>
-      <div class="project-grid">
+      <div class="section-head"><div><p class="eyebrow"><span class="square"></span>01 / <span data-en="PORTFOLIO" data-tr="PORTFÖY">PORTFOLIO</span></p><h2 data-en="Selected work" data-tr="Seçili projeler">Selected work</h2></div>
+        <div class="carousel-controls" aria-label="Project navigation">
+          <button type="button" id="project-prev" aria-controls="project-track" data-en-label="Previous project" data-tr-label="Önceki proje" aria-label="Previous project">←</button>
+          <span id="project-position" aria-live="polite" aria-atomic="true">01 / 03</span>
+          <button type="button" id="project-next" aria-controls="project-track" data-en-label="Next project" data-tr-label="Sonraki proje" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="project-grid" id="project-track" tabindex="0" role="region" aria-label="Selected projects">
         <article class="project">
           <div class="project-art art-blue" aria-hidden="true"><svg viewBox="0 0 300 130"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="51" y="19" width="198" height="92" rx="5"/><path d="M51 36h198M66 28h4m6 0h4m6 0h4M70 94l36-30 33 15 42-31 48 29"/><circle cx="106" cy="64" r="3"/><circle cx="181" cy="48" r="3"/><path d="M70 103h160"/></g></svg></div>
           <div class="project-body"><p class="tag" data-en="SIMULATION · WEB" data-tr="SİMÜLASYON · WEB">SIMULATION · WEB</p><h3 data-en="Nexora Ground Control Station" data-tr="Nexora Yer Kontrol İstasyonu (YKİ)">Nexora Ground Control Station</h3><p data-en="A browser-based 2D simulation dashboard with visual telemetry and mission status displays." data-tr="Görsel telemetri ve görev durumu panelleri içeren tarayıcı tabanlı 2D simülasyon arayüzü.">A browser-based 2D simulation dashboard with visual telemetry and mission status displays.</p><div class="project-foot"><span>JavaScript · HTML · CSS</span><a href="https://github.com/Emingntrk/nexora-ground-control-station" target="_blank" rel="noopener noreferrer" aria-label="Nexora repository">↗</a></div></div>
@@ -82,6 +88,10 @@
         <article class="project">
           <div class="project-art art-red" aria-hidden="true" style="background-color:#351922;color:#ff807a"><svg viewBox="0 0 300 130"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M150 13 202 42v46l-52 29-52-29V42l52-29Z"/><path d="m150 24 38 22v36l-38 22-38-22V46l38-22Zm0 9 22 32-22 31-22-31 22-32Z"/><path d="m150 43 8 22-8 22-8-22 8-22ZM69 65h44m74 0h44M78 56l17 9-17 9m144-18-17 9 17 9"/></g></svg></div>
           <div class="project-body"><p class="tag" data-en="WEB · GAME GUIDES" data-tr="WEB · OYUN REHBERLERİ">WEB · GAME GUIDES</p><h3>Rift Atlas</h3><p data-en="A unified League of Legends guide for all five roles, featuring champion filters, item builds, rune options and matchup views." data-tr="Beş rolü bir araya getiren League of Legends rehberi. Şampiyon filtreleri, eşya dizilimleri, rün seçenekleri ve eşleşme görünümleri sunar.">A unified League of Legends guide for all five roles, featuring champion filters, item builds, rune options and matchup views.</p><div class="project-foot"><span>JavaScript · HTML · CSS</span><a href="https://github.com/Emingntrk/rift-atlas" target="_blank" rel="noopener noreferrer" aria-label="Rift Atlas repository" title="GitHub">⌘</a><a href="https://emingntrk.github.io/rift-atlas/" target="_blank" rel="noopener noreferrer" aria-label="Rift Atlas live site" title="Live site">↗</a></div></div>
+        </article>
+        <article class="project">
+          <div class="project-art" aria-hidden="true" style="background-color:#123237;color:#65e2d1"><svg viewBox="0 0 300 130"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="m150 16 90 48-90 48-90-48 90-48Z"/><path d="m90 64 60-32 60 32-60 32-60-32Zm30-16 60 32m-60 0 60-32"/><path d="m150 36 8 12-8-3-8 3 8-12Zm-32 18 7 11-7-3-7 3 7-11Zm64 0 7 11-7-3-7 3 7-11Zm-32 17 8 12-8-3-8 3 8-12Z"/></g></svg></div>
+          <div class="project-body"><p class="tag" data-en="SIMULATION · WEB" data-tr="SİMÜLASYON · WEB">SIMULATION · WEB</p><h3>SwarmScope · İHA Demo</h3><p data-en="A browser-based five-marker swarm visualization with scripted QR task scenes, telemetry and base landing playback." data-tr="Beş sanal araç için QR görev sahneleri, telemetri ve üsse iniş gösterimi sunan tarayıcı tabanlı sürü görselleştirmesi.">A browser-based five-marker swarm visualization with scripted QR task scenes, telemetry and base landing playback.</p><div class="project-foot"><span>JavaScript · HTML · CSS</span><a href="https://github.com/Emingntrk/iha-demo" target="_blank" rel="noopener noreferrer" aria-label="İHA Demo repository" title="GitHub">⌘</a><a href="https://emingntrk.github.io/iha-demo/" target="_blank" rel="noopener noreferrer" aria-label="İHA Demo live site" title="Live site">↗</a></div></div>
         </article>
       </div>
     </section>
@@ -92,7 +102,7 @@
       <div class="education"><span class="edu-icon" aria-hidden="true">◇</span><div><strong data-en="Harran University" data-tr="Harran Üniversitesi">Harran University</strong><small data-en="Computer Engineering" data-tr="Bilgisayar Mühendisliği">Computer Engineering</small></div></div></div>
     </section>
     <!-- Experience -->
-    <section id="experience" class="section about-grid">
+    <section id="experience" class="section experience-section">
       <div><p class="eyebrow"><span class="square"></span>03 / <span data-en="COMMUNITY &amp; TEAMS" data-tr="TOPLULUK VE EKİPLER">COMMUNITY &amp; TEAMS</span></p><h2 data-en="Experience" data-tr="Deneyim">Experience</h2></div>
       <div class="experience-list">
         <details class="experience-item">

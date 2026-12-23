@@ -152,3 +152,28 @@ nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
   *, *::before, *::after, .experience-item::details-content { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .project:hover, .project:focus-within, .skill-card:hover, .primary:hover, .project:hover .project-art svg, .project:focus-within .project-art svg { transform: none; }
 }
+
+/* Project navigation */
+.carousel-controls{display:flex;align-items:center;gap:10px}
+.carousel-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);font-size:20px;cursor:pointer;transition:background .25s,border-color .25s}
+.carousel-controls button:hover:not(:disabled){background:#26385c;border-color:var(--blue)}
+.carousel-controls button:disabled{opacity:.35;cursor:default}
+#project-position{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.project-grid{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 14px}
+.project-grid::-webkit-scrollbar{display:none}
+.project-grid>.project{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.project-grid:focus-visible,.carousel-controls button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* Experience cards */
+.experience-section>div:first-child{margin-bottom:20px}
+.experience-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.experience-item summary{padding:14px 18px}
+.experience-heading{gap:4px;min-width:0}
+.experience-heading strong{font-size:19px}
+.experience-detail{margin:0 18px}
+@media(max-width:700px){
+ .experience-list{grid-template-columns:1fr}
+ .section-head:has(.carousel-controls){flex-direction:row;align-items:end}
+ .carousel-controls{gap:6px}
+ .carousel-controls button{width:32px;height:32px}
+ .project-grid>.project{grid-template-columns:1fr}
+}
